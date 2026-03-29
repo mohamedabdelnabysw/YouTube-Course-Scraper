@@ -41,10 +41,7 @@ class ProcessCategoryJob implements ShouldQueue
     ): void {
         Log::info('Processing category', ['category' => $this->category]);
 
-        // $titles = $aiService->generateCourseTitles($this->category);
-        $titles = [
-            'ادارة الاعمال'
-        ];
+        $titles = $aiService->generateCourseTitles($this->category);
 
         if (empty($titles)) {
             Log::warning('No titles generated for category', ['category' => $this->category]);
